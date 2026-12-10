@@ -1,0 +1,46 @@
+/* =====================================================================
+   FluentFox — userContent.css
+   Styles Firefox's own pages (new tab, Settings, add-ons and other
+   about: pages). Never applies to websites.
+
+   For your Windows accent colour to show here, set
+   widget.non-native-theme.use-theme-accent = true in about:config
+   (see README). Without it, Windows Firefox uses a stand-in blue here.
+   ===================================================================== */
+
+/* Nova palette -> Windows accent + neutral greys (about: pages) */
+@-moz-document url-prefix("about:") {
+    :root {
+        --color-violet-0:  color-mix(in srgb, AccentColor 8%, white) !important;
+        --color-violet-10: color-mix(in srgb, AccentColor 16%, white) !important;
+        --color-violet-20: color-mix(in srgb, AccentColor 32%, white) !important;
+        --color-violet-30: color-mix(in srgb, AccentColor 50%, white) !important;
+        --color-violet-40: color-mix(in srgb, AccentColor 75%, white) !important;
+        --color-violet-50: AccentColor !important;
+        --color-violet-60: color-mix(in srgb, AccentColor 80%, black) !important;
+        --color-violet-70: color-mix(in srgb, AccentColor 60%, black) !important;
+        --color-violet-80: color-mix(in srgb, AccentColor 40%, black) !important;
+        --color-violet-90: color-mix(in srgb, AccentColor 22%, black) !important;
+
+        --color-violet-desaturated-0:  #f5f5f5 !important;
+        --color-violet-desaturated-10: #ebebeb !important;
+        --color-violet-desaturated-20: #d6d6d6 !important;
+        --color-violet-desaturated-30: #bababa !important;
+        --color-violet-desaturated-40: #999999 !important;
+        --color-violet-desaturated-50: #767676 !important;
+        --color-violet-desaturated-60: #5c5c5c !important;
+        --color-violet-desaturated-70: #424242 !important;
+        --color-violet-desaturated-80: #2b2b2b !important;
+        --color-violet-desaturated-90: #1a1a1a !important;
+
+        --button-text-color: light-dark(#1a1a1a, #ffffff) !important;
+    }
+}
+
+/* New tab page: neutral background instead of Nova's pink/purple tint */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+    :root {
+        --newtab-background-color: light-dark(#fafafa, #1f1f1f) !important;
+        --newtab-background-color-secondary: light-dark(#ffffff, #2b2b2b) !important;
+    }
+}
