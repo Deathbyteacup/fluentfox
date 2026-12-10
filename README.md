@@ -1,5 +1,6 @@
 # FluentFox
-
+> [!NOTE]
+> **Also check out [FluentBird](https://github.com/Deathbyteacup/fluentbird)**: Fluent Design and Mica for Thunderbird.
 <p align="center">
   <picture>
     <source srcset="https://www.dannyking.co.uk/github/fluentfox-logo dark.png?cb=1" media="(prefers-color-scheme: dark)">
