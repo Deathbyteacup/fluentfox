@@ -4535,8 +4535,11 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
 #trust-icon-container.insecure {
 	background: #ea3323 !important;
 	color: #fff !important;
-	margin-right: 0px !important;
+	margin-right: -5px !important;
+	border-radius: 8px !important;
+	margin-left: 8px !important;
 }
+
 #trust-icon-container.insecure #trust-icon {
   fill: #fff !important;
   -moz-context-properties: fill !important;
