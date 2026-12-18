@@ -4130,15 +4130,16 @@ toolbartabstop {
   display: none !important;
 }
 
-#main-button {
-	background-color: #ffffff00 !important;
+/* Address-bar search-mode switcher: blend into the urlbar */
+.searchmode-switcher {
 	margin-left: 2px !important;
 }
 
-#main-button .button-background.labelled {
-	background: #ffffff00 !important;
+.searchmode-switcher::part(button) {
+	background: transparent !important;
 	margin-right: -7px !important;
 }
+
 menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menu:not(.menu-iconic), #PersonalToolbar menupopup[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), #PersonalToolbar menupopup[placespopup="true"] menu:not(.menu-iconic) {
 	margin-inline: var(--arrowpanel-menuitem-margin-inline) !important;
 	padding-inline-start: 25px !important;
@@ -4535,11 +4536,8 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
 #trust-icon-container.insecure {
 	background: #ea3323 !important;
 	color: #fff !important;
-	margin-right: -5px !important;
-	border-radius: 8px !important;
-	margin-left: 8px !important;
+	margin-right: 0px !important;
 }
-
 #trust-icon-container.insecure #trust-icon {
   fill: #fff !important;
   -moz-context-properties: fill !important;
