@@ -4123,10 +4123,55 @@ toolbartabstop {
   display: none !important;
 }
 
-menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menu:not(.menu-iconic), #PersonalToolbar menupopup[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), #PersonalToolbar menupopup[placespopup="true"] menu:not(.menu-iconic) {
-	margin-inline: var(--arrowpanel-menuitem-margin-inline) !important;
-	padding-inline-start: 25px !important;
-	background-position: 5px !important;
+/* =====================================================================
+   BOOKMARKS MENU (star-list button)
+   ---------------------------------------------------------------------
+   Two kinds of row live in this menu: commands like "Search bookmarks"
+   draw their icon as a background image, folders and bookmarks use a
+   real icon element. They used to be padded differently, so the icons
+   and text never lined up. Here both kinds share one icon column and
+   one text column, the menu is wider, and keyboard shortcuts are hidden.
+   ===================================================================== */
+#BMB_bookmarksPopup {
+	--ff-bm-edge: 12px;   /* row edge -> icon */
+	--ff-bm-gap: 12px;    /* icon -> text */
+	min-width: 300px !important;
+}
+
+/* Every row, in the menu and its folder submenus */
+#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem, menu) {
+	margin-inline: 4px !important;
+	padding-inline: var(--ff-bm-edge) 12px !important;
+	background-position: left var(--ff-bm-edge) center !important;
+	background-size: 16px !important;
+}
+
+/* Rows whose icon is a background image: leave room for it */
+#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem:not(.menuitem-iconic), menu:not(.menu-iconic)) {
+	padding-inline-start: calc(var(--ff-bm-edge) + 16px + var(--ff-bm-gap)) !important;
+}
+
+/* Rows with a real icon: same size, same gap to the text */
+#BMB_bookmarksPopup#BMB_bookmarksPopup .menu-icon {
+	width: 16px !important;
+	height: 16px !important;
+	margin-inline: 0 var(--ff-bm-gap) !important;
+	padding: 0 !important;
+}
+
+#BMB_bookmarksPopup#BMB_bookmarksPopup .menu-text {
+	margin-inline: 0 !important;
+	padding-inline: 0 !important;
+}
+
+/* Hide the keyboard-shortcut text (the shortcuts still work) */
+#BMB_bookmarksPopup .menu-accel {
+	display: none !important;
+}
+
+/* Submenu arrows: keep a clear gap from long folder names */
+#BMB_bookmarksPopup menu::after {
+	margin-inline-start: 16px !important;
 }
 
 /* ============== Fluent Icons for App Menu ============== */
