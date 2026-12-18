@@ -33,17 +33,19 @@ There may be some bugs and issues, specifically when using operating systems oth
 If reporting an issue, please use the report templates, including the OS and version you're using, the version of Firefox, and any specific settings related to the bug. 
 Thanks!
 
-1.0.0 Release Notes
+1.1.0 Release Notes
 --------
-- Added: compatibility with Firefox's new "Nova" design (Firefox 161+), restoring the Fluent look
-- Fixed: removed Nova's purple/orange gradient lines from the selected tab and the address bar
-- Fixed: removed Nova's purple hovers on tabs and buttons, and its extra-rounded menus and panels
-- Fixed: removed the border Nova draws around the web page, the profile picture and the private browsing icon
-- Fixed: the selected tab now matches the toolbar colour in dark mode
-- Fixed: menus, panels, dialogs and icons are now fully styled in dark mode
-- Added: Firefox's own colours now follow your Windows accent colour, including on the New Tab page and Settings
-- Added: neutral New Tab page background
-- Added: custom.css for your own overrides, so you can update the theme without losing them
+- Fixed the invisible "Allow" and misaligned "Block" buttons in permission popups.
+- Targeted certain styling to the address-bar search switcher only.
+- Removed duplicate and dead search-switcher rules.
+- Replaced the address-bar margin hacks with even, consistent spacing rules.
+- Added rounded hover backgrounds to address-bar icons.
+- Restyled the site protection panel: green is good, red bad.
+- Replaced the Defender logo with a white shield that changes with the state of the connection.
+- Restyled the "Not Secure" badge as a soft rounded pill and improved color scheme.
+
+<img width="628" height="399" alt="image" src="https://github.com/user-attachments/assets/3bd4dd0e-affb-4e27-a96e-afba43a05e5a" />
+
 
 Credits
 --------
