@@ -4088,10 +4088,12 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 	display: inline-flex;
 	background-color: #ffffff00 !important;
 }
-/* Starred-page star. (An AccentColor rule used to sit here but was always
-   overridden by the grey one below, so it has been dropped.) */
+/* Starred-page star: Windows accent colour (the same --fluentfox-accent
+   used for focus rings and buttons, so it follows Settings > Personalisation
+   > Colours live, and uses the lighter variant in dark mode). */
 #star-button[starred] {
-	fill: light-dark(#515c6b, #d6d6d6) !important;   /* was #515c6b in both modes: near-invisible in dark */
+	--toolbarbutton-icon-fill-attention: var(--fluentfox-accent) !important;
+	fill: var(--fluentfox-accent) !important;
 }
 
 #PanelUI-fxa-menu-profiles-separator {
