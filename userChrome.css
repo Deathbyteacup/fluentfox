@@ -4742,8 +4742,8 @@ toolbartabstop {
 		--panel-box-shadow-margin: 0px !important;
 	}
 
-	/* EXPERIMENTAL: "..." app menu + Extensions panel */
-	:root :is(#appMenu-popup, #unified-extensions-panel) {
+	/* EXPERIMENTAL: "..." app menu, Extensions panel and Downloads panel */
+	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) {
 		appearance: auto !important;
 		-moz-default-appearance: menupopup !important;
 		--panel-background: var(--ff-acrylic-tint) !important;
@@ -4752,7 +4752,12 @@ toolbartabstop {
 		--panel-box-shadow-margin: 0px !important;
 	}
 
-	:root :is(#appMenu-popup, #unified-extensions-panel) :is(.panel-viewcontainer, .panel-viewstack, panelview) {
+	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) :is(.panel-viewcontainer, .panel-viewstack, panelview, richlistbox) {
+		background: transparent !important;
+	}
+
+	/* Downloads: the "Show all downloads" footer has its own solid fill */
+	:root #downloadsPanel #downloadsSummary {
 		background: transparent !important;
 	}
 }
