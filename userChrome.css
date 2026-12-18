@@ -4477,16 +4477,91 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
   -moz-context-properties: fill !important;
 }
 
-#trustpanel-graphic-section {
-	background: linear-gradient(90deg,rgb(134, 187, 208) 0%, rgb(147, 212, 174) 50%) !important;
+/* =====================================================================
+   SITE PROTECTION CARD (the panel under the padlock)
+   ---------------------------------------------------------------------
+   Green when the site is fine, red when Firefox is warning you
+   (insecure connection, certificate problem, or protections turned off).
+   The shield is a white glyph on a frosted tile; its mark changes with
+   the state: tick = protected, ! = be careful, x = protections off.
+   ===================================================================== */
+
+#trustpanel-popup {
+	/* Green: protected */
+	--ff-card-a: light-dark(#0e7a45, #0b5e36);
+	--ff-card-b: light-dark(#23b26d, #1a8f56);
+	--ff-card-accent: light-dark(#0e7a45, #0b5e36);
+	--ff-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M8.5 12.2l2.4 2.4 4.6-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></mask><path mask='url(%23m)' fill='white' d='M12 2l8 3v6c0 5.2-3.4 9.4-8 11-4.6-1.6-8-5.8-8-11V5z'/></svg>");
 }
 
-#trustpanel-graphic-image {
-	background-image: url("icons/ui/Microsoft_Defender_Icon_Logo_2025_English.svg") !important;
+/* Red: anything degraded */
+#trustpanel-popup:is([tracking-protection="warning"],
+                     [tracking-protection="disabled"],
+                     [connection="not-secure"],
+                     [connection="cert-error-page"],
+                     [connection="secure-cert-user-overridden"]) {
+	--ff-card-a: light-dark(#b3261e, #8c1d17);
+	--ff-card-b: light-dark(#e5484d, #c4383d);
+	--ff-card-accent: light-dark(#b3261e, #8c1d17);
+	--ff-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M12 7.5v5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='12' cy='16' r='1.25' fill='black'/></mask><path mask='url(%23m)' fill='white' d='M12 2l8 3v6c0 5.2-3.4 9.4-8 11-4.6-1.6-8-5.8-8-11V5z'/></svg>");
 }
 
+/* Protections switched off: same red, cross instead of "!" */
+#trustpanel-popup[tracking-protection="disabled"] {
+	--ff-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><mask id='m'><rect width='24' height='24' fill='white'/><path d='M9.5 9.5l5 5M14.5 9.5l-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></mask><path mask='url(%23m)' fill='white' d='M12 2l8 3v6c0 5.2-3.4 9.4-8 11-4.6-1.6-8-5.8-8-11V5z'/></svg>");
+}
 
+#trustpanel-popup #trustpanel-graphic-section {
+	background:
+		radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+		linear-gradient(135deg, var(--ff-card-a), var(--ff-card-b)) !important;
+	border: 1px solid rgba(255, 255, 255, 0.14) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 6px 18px -8px var(--ff-card-a) !important;
+	color: #fff !important;
 
+	/* Dividers inside the card */
+	--trustpanel-card-divider-color: rgba(255, 255, 255, 0.28) !important;
+
+	/* "See all" button inside the card: white with coloured text */
+	--button-background-color-primary: #fff !important;
+	--button-background-color-primary-hover: rgba(255, 255, 255, 0.88) !important;
+	--button-background-color-primary-active: rgba(255, 255, 255, 0.76) !important;
+	--button-text-color-primary: var(--ff-card-accent) !important;
+	--button-border-color-primary: transparent !important;
+}
+
+#trustpanel-popup #trustpanel-graphic-section :is(label, description, .trustpanel-header) {
+	color: #fff !important;
+}
+
+#trustpanel-popup #trustpanel-graphic-section label:not(.trustpanel-header) {
+	opacity: 0.92;
+}
+
+/* Tracker count in the blocker header */
+#trustpanel-popup #trustpanel-blocker-section-header span {
+	color: #fff !important;
+	font-weight: 700;
+}
+
+/* Little broken-lock icon on "Your connection isn't secure" */
+#trustpanel-popup #trustpanel-insecure-section .trustpanel-header {
+	-moz-context-properties: fill, stroke !important;
+	fill: #fff !important;
+	stroke: #fff !important;
+}
+
+/* The shield: frosted rounded tile with a white shield glyph */
+#trustpanel-popup #trustpanel-graphic-image {
+	width: 48px !important;
+	height: 48px !important;
+	border-radius: 14px !important;
+	background: var(--ff-shield) center / 26px no-repeat,
+	            rgba(255, 255, 255, 0.18) !important;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+	            0 4px 12px -4px rgba(0, 0, 0, 0.35) !important;
+}
 
 /* Fix for bookmark icons */
 
@@ -4514,20 +4589,42 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
   }
 }
 
-/* Make Insecure Browser Warning RED */
-
-#trust-icon-container.insecure {
-	background: #ea3323 !important;
-	color: #fff !important;
+/* "Not Secure" badge in the address bar
+   A soft tinted pill instead of a solid red block: shorter than the bar so
+   it has breathing room top and bottom, fully rounded to echo the bar's
+   own shape, red text and icon on a light red wash, thin red outline. */
+#urlbar #trust-icon-container.insecure {
+	--ff-insecure: light-dark(#c42b1c, #ff8a80);
+	block-size: 24px !important;
+	align-self: center !important;
+	padding-inline: 6px 10px !important;
+	border-radius: 999px !important;
+	background: light-dark(rgba(196, 43, 28, 0.10), rgba(255, 99, 88, 0.18)) !important;
+	box-shadow: inset 0 0 0 1px light-dark(rgba(196, 43, 28, 0.28), rgba(255, 138, 128, 0.35)) !important;
+	color: var(--ff-insecure) !important;
+	font-weight: 600 !important;
+	transition: background-color 120ms ease, box-shadow 120ms ease !important;
 }
-#trust-icon-container.insecure #trust-icon {
-  fill: #fff !important;
-  -moz-context-properties: fill !important;
+
+#urlbar #trust-icon-container.insecure #trust-icon {
+	-moz-context-properties: fill, stroke !important;
+	fill: var(--ff-insecure) !important;
+	stroke: var(--ff-insecure) !important;
+	width: 16px !important;
+	height: 16px !important;
 }
 
-#trust-icon-container.insecure:hover {
-  background: #c42a1c !important;
-  color: #fff !important;
+#urlbar #trust-icon-container.insecure #trust-label {
+	margin-inline-start: 5px !important;
+	font-size: 0.95em !important;
+}
+
+#urlbar #trust-icon-container.insecure:hover {
+	background: light-dark(rgba(196, 43, 28, 0.16), rgba(255, 99, 88, 0.26)) !important;
+}
+
+#urlbar #trust-icon-container.insecure:is(:hover:active, [open="true"]) {
+	background: light-dark(rgba(196, 43, 28, 0.22), rgba(255, 99, 88, 0.34)) !important;
 }
 
 /* ---- Address bar spacing (matches the lock-only layout) ----
