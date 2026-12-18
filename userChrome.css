@@ -4702,6 +4702,59 @@ toolbartabstop {
 	border-radius: 6px !important;
 }
 
+/* =====================================================================
+   ACRYLIC MENUS & PANELS  (Windows 11)
+   ---------------------------------------------------------------------
+   Requires about:config -> widget.windows.mica.popups = 1 (or 2 = auto),
+   then a restart. Everything below sits inside that media query, so with
+   the pref off (or on Windows 10) nothing changes.
+
+   - Bookmarks menu: a <menupopup>, which Firefox already draws with the
+     Acrylic backdrop. Our opaque menu colours were hiding it; here they
+     become a light translucent tint so the blur shows through.
+   - "..." app menu and Extensions panel: these are <panel>s, which
+     Firefox does NOT give the backdrop yet. The block marked
+     EXPERIMENTAL asks Windows for it the same way menus do. If those
+     panels draw oddly (no corners, black box, flicker), delete that block.
+   ===================================================================== */
+@media (-moz-windows-mica-popups) {
+	:root {
+		/* Tint laid over the blur. Uses the same colour as the right-click
+		   menus (--uc-background-color: #f9f9f9 at 70% in light mode, the
+		   dark menu colour at 70% in dark mode), so they all match.
+		   Change --uc-background-color in the LIGHT/DARK MODE sections to
+		   adjust both at once. */
+		--ff-acrylic-tint: var(--uc-background-color);
+	}
+
+	/* Bookmarks menu and its folder submenus.
+	   The top-level bookmarks menu is a special "arrow" menu that switches
+	   off the native backdrop, so ask for it explicitly, like the panels. */
+	:root #BMB_bookmarksPopup,
+	:root #BMB_bookmarksPopup menupopup {
+		appearance: auto !important;
+		-moz-default-appearance: menupopup !important;
+		--panel-background: var(--ff-acrylic-tint) !important;
+		--panel-background-color: var(--ff-acrylic-tint) !important;
+		--panel-border-color: transparent !important;
+		--panel-box-shadow-margin: 0px !important;
+	}
+
+	/* EXPERIMENTAL: "..." app menu + Extensions panel */
+	:root :is(#appMenu-popup, #unified-extensions-panel) {
+		appearance: auto !important;
+		-moz-default-appearance: menupopup !important;
+		--panel-background: var(--ff-acrylic-tint) !important;
+		--panel-background-color: var(--ff-acrylic-tint) !important;
+		--panel-border-color: transparent !important;
+		--panel-box-shadow-margin: 0px !important;
+	}
+
+	:root :is(#appMenu-popup, #unified-extensions-panel) :is(.panel-viewcontainer, .panel-viewstack, panelview) {
+		background: transparent !important;
+	}
+}
+
 #downloads-button {
   --toolbarbutton-icon-fill-attention: #00aa82 !important;
 }
