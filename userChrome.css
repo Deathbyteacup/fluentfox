@@ -3942,10 +3942,6 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 
 
 
-/* Add some left margin to identity box (profile picture) to mimic Edge */
-#identity-box {
-	margin-left: 10px;
-}
 
 /* Hacky fix for visual glitxhes with rounded address bar on FireFox Home */
 #urlbar > .urlbar-background, #urlbar[breakout][breakout-extend] > .urlbar-background,  #searchbar { outline: none !important; }
@@ -4059,11 +4055,13 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
   stroke: white !important;
 }
 
-/* Fix the Search selector (Address Bar) */
-
-#urlbar-searchmode-switcher {
-	background: none !important;
-	margin-left: 10px !important;
+/* Address-bar search-mode switcher: blend into the urlbar */
+.searchmode-switcher {
+	--button-background-color-muted: transparent !important;
+	--button-background-color-muted-hover: transparent !important;
+	--button-background-color-muted-active: transparent !important;
+	--button-background-color-muted-selected: transparent !important;
+	--button-border-color-muted: transparent !important;
 }
 
 #appMenu-zoomReduce-button2 .toolbarbutton-icon,
@@ -4079,11 +4077,6 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 
 #identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button, #urlbar-label-box {
 	background-color: rgba(147, 147, 147, 0) !important;
-}
-
-#tracking-protection-icon-container, #trust-icon-container {
-	margin-left: 10px !important;
-	margin-right: -10px  !important;
 }
 
 
@@ -4128,16 +4121,6 @@ toolbartabstop {
 
 #tabbrowser-tabs::before {
   display: none !important;
-}
-
-/* Address-bar search-mode switcher: blend into the urlbar */
-.searchmode-switcher {
-	margin-left: 2px !important;
-}
-
-.searchmode-switcher::part(button) {
-	background: transparent !important;
-	margin-right: -7px !important;
 }
 
 menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menu:not(.menu-iconic), #PersonalToolbar menupopup[placespopup="true"] menuitem:not(.menuitem-iconic, [disabled="true"]), #PersonalToolbar menupopup[placespopup="true"] menu:not(.menu-iconic) {
@@ -4536,7 +4519,6 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
 #trust-icon-container.insecure {
 	background: #ea3323 !important;
 	color: #fff !important;
-	margin-right: 0px !important;
 }
 #trust-icon-container.insecure #trust-icon {
   fill: #fff !important;
@@ -4548,16 +4530,36 @@ menupopup:is(#BMB_bookmarksPopup)[placespopup="true"] menuitem:not(.menuitem-ico
   color: #fff !important;
 }
 
-#identity-permission-box[open="true"], #identity-permission-box[hasPermissions], #identity-permission-box[hasSharingIcon] {
-	margin-left: 7px !important;
-	margin-right: -7px !important;
+/* ---- Address bar spacing (matches the lock-only layout) ----
+   Firefox spaces the left-side icons with --urlbar-component-gap and
+   pads each one with --urlbar-icon-padding. Tighten both here instead of
+   nudging individual icons with margins.                               */
+#urlbar {
+	--urlbar-component-gap: 0px !important;   /* no extra gap between icons */
+	--urlbar-icon-padding: 5px !important;    /* room around each icon (also its hover area) */
 }
 
-#urlbar-input {
-	margin-left: 7px !important;
+/* Distance from the bar's left edge to the first icon */
+#urlbar .urlbar-input-container {
+	padding-inline-start: 16px !important;
+}
+
+/* Distance from the last icon to the URL / placeholder text */
+#urlbar .urlbar-input-box {
+	margin-inline-start: 3px !important;
+}
+
+/* Rounded hover / pressed background on the address-bar icons */
+#urlbar :is(#trust-icon-container,
+            #tracking-protection-icon-container,
+            .identity-box-button,
+            #identity-permission-box,
+            #notification-popup-box,
+            .notification-anchor-icon,
+            .blocked-permission-icon) {
+	border-radius: 6px !important;
 }
 
 #downloads-button {
   --toolbarbutton-icon-fill-attention: #00aa82 !important;
 }
-
