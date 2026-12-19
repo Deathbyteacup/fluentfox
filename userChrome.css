@@ -78,7 +78,9 @@
   }
   
     :root {
-      --uc-folder-icon: url("icons/ui/folder.svg");
+      /* Fluent folder (uses context-fill, so it follows the text colour in
+         light and dark mode; the old icons/ui/folder.svg was hard-coded black) */
+      --uc-folder-icon: url("icons/fluent/ic_fluent_folder_24_regular.svg");
     }
   
   
@@ -113,7 +115,7 @@
       .bookmark-item[container="true"]:not([query="true"], [tagContainer], [dayContainer])[open="true"],
     :-moz-any(#bookmarks-view, #historyTree, #editBMPanel_folderTree, #placesList, #placeContent)
       treechildren::-moz-tree-image(title, container, open) {
-      list-style-image: url("icons/ui/folder-open.svg") !important;
+      list-style-image: url("icons/fluent/ic_fluent_folder_open_24_regular.svg") !important;
     }
     /*= Other Folder - Inbox Icon ================================================*/
     /* on Menus */
@@ -531,15 +533,9 @@
       ) !important;
       padding-inline-start: var(--arrowpanel-menublank-padding) !important;
     }
-    /* Change Separator */
-    #PanelUI-fxa-menu::before {
-      content: "";
-      display: flex;
-      display: -moz-box;
-      border-bottom: 1px solid var(--panel-separator-color);
-      margin: var(--panel-separator-margin);
-      padding: 0;
-    }
+    /* (Removed: an old "Change Separator" rule that drew a line at the
+       top of the account menu. Firefox's current layout already has its
+       own separator under the account row.) */
     #PanelUI-signedin-panel[hidden="true"] + #PanelUI-fxa-cta-menu #PanelUI-products-separator {
       display: none;
     }
@@ -3508,10 +3504,36 @@
     border-top: none !important;
 }
 
-/* Results dropdown rows: Nova 12px pills -> 4px */
-.urlbarView-row,
-.urlbarView-row-inner {
-    border-radius: 4px !important;
+/* Results dropdown rows: Edge style. The highlight runs edge to edge
+   across the dropdown (no inset, square corners) with a faint hairline.
+   How: the results list is widened to the dropdown's full width
+   (Firefox normally insets it by the background "overhang"), the
+   dropdown background is pinned to the list's new edges, and each row
+   gets that overhang back as inner padding so text and icons don't move. */
+#urlbar .urlbarView {
+    margin-inline: calc(-1 * var(--urlbar-background-overhang-open)) !important;
+    width: calc(100% + 2 * var(--urlbar-background-overhang-open)) !important;
+}
+
+#urlbar .urlbarView > .urlbarView-background {
+    inset-inline: 0 !important;
+}
+
+#urlbar .urlbarView-row.urlbarView-row {
+    padding-block: 0 !important;
+    padding-inline: var(--urlbar-background-overhang-open) !important;
+    border-block: var(--urlbarview-row-gutter) solid transparent !important;
+    border-inline: 0 !important;
+    background-clip: padding-box !important;
+    border-radius: 0 !important;
+}
+
+#urlbar .urlbarView-row-inner {
+    border-radius: 0 !important;
+}
+
+#urlbar .urlbarView-row.urlbarView-row:is([selected], [row-selectable]:hover, [menu-trigger]) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent) !important;
 }
 
 /* ---------- 4. Menus & panels: radius + neutral hover ---------- */
@@ -3782,15 +3804,8 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 	  border: 0px solid #d1d1d1 !important;
 	}
 	/* Add a vertical divider after the Extensions button */
-	#unified-extensions-button::after {  /* was [tooltiptext="Extensions"], English-only */
-		content: "";
-		display: inline-block;
-		width: 1px;                      /* Divider width */
-		height: 16px;                     /* Divider height */
+	#unified-extensions-button::after {  /* layout is in the shared rule near the end */
 		background-color: #d2d2d2;        /* Divider color */
-		margin-left: 8px;                 /* Space before the divider */
-		margin-right: 8px;                /* Space after the divider */
-		vertical-align: middle;           /* Aligns the divider in the center */
 	}
 	#sidebar {
     	color: #3e3d43 !important;
@@ -3880,15 +3895,8 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) {
 	}
 	
 	/* Add a vertical divider after the Extensions button */
-	#unified-extensions-button::after {  /* was [tooltiptext="Extensions"], English-only */
-		content: "";
-		display: inline-block;
-		width: 1px;                      /* Divider width */
-		height: 16px;                     /* Divider height */
+	#unified-extensions-button::after {  /* layout is in the shared rule near the end */
 		background-color: #676767;        /* Divider color */
-		margin-left: 8px;                 /* Space before the divider */
-		margin-right: 8px;                /* Space after the divider */
-		vertical-align: middle;           /* Aligns the divider in the center */
 	}
 	#sidebar {
     	color: #eeeeee !important;
@@ -4618,6 +4626,14 @@ toolbartabstop {
   content: var(--uc-folder-icon) !important;
 }
 
+/* Folder icons follow the text colour (white in dark mode) */
+:is(#PlacesToolbar, #BMB_bookmarksPopup, #bookmarksMenu, #bookmarksMenuPopup)
+  .bookmark-item[container="true"] :is(.menu-icon, .menu-iconic-icon, .toolbarbutton-icon),
+#BMB_bookmarksPopup :is(#BMB_unsortedBookmarks, #BMB_mobileBookmarks, #BMB_bookmarksToolbar) .menu-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+}
+
 @media (prefers-color-scheme: light) {
   #identity-icon,
   #tracking-protection-icon,
@@ -4714,10 +4730,10 @@ toolbartabstop {
    - Bookmarks menu: a <menupopup>, which Firefox already draws with the
      Acrylic backdrop. Our opaque menu colours were hiding it; here they
      become a light translucent tint so the blur shows through.
-   - "..." app menu and Extensions panel: these are <panel>s, which
-     Firefox does NOT give the backdrop yet. The block marked
-     EXPERIMENTAL asks Windows for it the same way menus do. If those
-     panels draw oddly (no corners, black box, flicker), delete that block.
+   - Panels (app menu, Extensions, Downloads, profile, security,
+     permissions, search engines): Firefox does NOT give these the
+     backdrop yet. The "Panels" block asks Windows for it the same way
+     menus do. If one draws oddly, remove its ID from both lists there.
    ===================================================================== */
 @media (-moz-windows-mica-popups) {
 	:root {
@@ -4742,8 +4758,15 @@ toolbartabstop {
 		--panel-box-shadow-margin: 0px !important;
 	}
 
-	/* EXPERIMENTAL: "..." app menu, Extensions panel and Downloads panel */
-	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) {
+	/* Panels (EXPERIMENTAL: Firefox doesn't officially support this yet):
+	   "..." app menu, Extensions, Downloads, profile/account menu (and
+	   other toolbar-button panels), padlock/security, permissions,
+	   permission prompts, and the address-bar search-engine menu. */
+	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel,
+	          #customizationui-widget-panel,
+	          #trustpanel-popup, #identity-popup, #protections-popup,
+	          #permission-popup, #notification-popup,
+	          .searchmode-switcher-panel) {
 		appearance: auto !important;
 		-moz-default-appearance: menupopup !important;
 		--panel-background: var(--ff-acrylic-tint) !important;
@@ -4752,8 +4775,19 @@ toolbartabstop {
 		--panel-box-shadow-margin: 0px !important;
 	}
 
-	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) :is(.panel-viewcontainer, .panel-viewstack, panelview, richlistbox) {
+	:root :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel,
+	          #customizationui-widget-panel,
+	          #trustpanel-popup, #identity-popup, #protections-popup,
+	          #permission-popup, #notification-popup)
+	      :is(.panel-viewcontainer, .panel-viewstack, panelview, richlistbox, popupnotification) {
 		background: transparent !important;
+	}
+
+	/* Search-engine menu: its list draws its own box inside the panel */
+	:root .searchmode-switcher-panel {
+		--panel-list-background-color: transparent !important;
+		--panel-list-border-color: transparent !important;
+		--panel-list-box-shadow: none !important;
 	}
 
 	/* Downloads: the "Show all downloads" footer has its own solid fill */
@@ -4764,4 +4798,59 @@ toolbartabstop {
 
 #downloads-button {
   --toolbarbutton-icon-fill-attention: #00aa82 !important;
+}
+
+/* Bookmarks menu: one highlight colour for every row. Hovered, keyboard-
+   selected and open-folder rows used different colours (only an open
+   folder got the darker one). A translucent shade of the text colour
+   works on the acrylic tint in both light and dark mode. */
+#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem, menu):is(:hover, [_moz-menuactive="true"], [open]):not([disabled="true"]) {
+	background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
+	color: inherit !important;
+}
+
+/* Profile / account menu: no hairline border around the panel */
+#customizationui-widget-panel:has(#PanelUI-fxa) {
+	--panel-border-color: transparent !important;
+}
+
+/* Private-browsing indicator: Nova draws a faint 1px outline round it */
+.private-browsing-indicator-button {
+	--toolbarbutton-outline: none !important;
+	outline: none !important;
+}
+
+/* "Manage extensions" in the Extensions panel: same Fluent puzzle icon as
+   the toolbar button (the SVG has built-in padding, so it is drawn at 20px
+   with -2px margins to fill the usual 16px slot) */
+#unified-extensions-manage-extensions {
+	list-style-image: url("icons/fluent/extensions.svg") !important;
+	-moz-context-properties: fill !important;
+	fill: currentColor !important;
+}
+
+#unified-extensions-manage-extensions > .toolbarbutton-icon {
+	width: 20px !important;
+	height: 20px !important;
+	margin: -2px !important;
+}
+
+/* Divider after the Extensions button. Drawn outside the button (in a
+   margin, with clicks passing through), so hovering the line or the gap
+   no longer highlights the button. Colour is set per mode above. */
+#unified-extensions-button {
+	position: relative !important;
+	margin-inline-end: 17px !important;   /* 8px gap + 1px line + 8px gap */
+}
+
+#unified-extensions-button::after {
+	content: "" !important;
+	position: absolute !important;
+	inset-inline-start: calc(100% + 8px) !important;
+	top: 50% !important;
+	translate: 0 -50% !important;
+	width: 1px !important;
+	height: 16px !important;
+	margin: 0 !important;
+	pointer-events: none !important;
 }
