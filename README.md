@@ -33,6 +33,18 @@ There may be some bugs and issues, specifically when using operating systems oth
 If reporting an issue, please use the report templates, including the OS and version you're using, the version of Firefox, and any specific settings related to the bug. 
 Thanks!
 
+1.2.0 Release Notes
+--------
+- Fixed a stray line at the top of the profile menu.
+- Fixed folder icons not showing properly in dark mode.
+- Fixed the Extensions button lighting up when you hovered over the divider next to it.
+- Removed the faint outline around the in-private browsing icon.
+- Improved the bookmarks menu with neater alignment, more room and a consistent highlight.
+- Changed the search suggestions highlight to more closely match Edge's design.
+- Changed the bookmark star to use your Windows accent colour.
+- Changed "Manage extensions" to use the same icon as the toolbar button.
+- Added Windows 11 Acrylic materials in more locations - the bookmarks, downloads, extensions, profile, security and main menus.
+
 1.1.0 Release Notes
 --------
 - Fixed the invisible "Allow" and misaligned "Block" buttons in permission popups.
