@@ -3,9 +3,9 @@
 > **Also check out [FluentBird](https://github.com/Deathbyteacup/fluentbird)**: Fluent Design and Mica for Thunderbird.
 <p align="center">
   <picture>
-    <source srcset="https://www.dannyking.co.uk/github/fluentfox-logo dark.png?cb=1" media="(prefers-color-scheme: dark)">
-    <source srcset="https://www.dannyking.co.uk/github/fluentfox-logo.png?cb=1" media="(prefers-color-scheme: light)">
-    <img src="https://www.dannyking.co.uk/github/fluentfox-logo.png" alt="FluentFox Logo" style="width:50%;">
+    <source srcset="https://www.dannyking.co.uk/github/fluentfox-logo-dark-2.png?cb=1" media="(prefers-color-scheme: dark)">
+    <source srcset="https://www.dannyking.co.uk/github/fluentfox-logo-light-2.png?cb=1" media="(prefers-color-scheme: light)">
+    <img src="https://www.dannyking.co.uk/github/fluentfox-logo-light-2.png" alt="FluentFox Logo" style="width:50%;">
   </picture>
 </p>
 
@@ -16,7 +16,7 @@ Created by Danny King - www.dannyking.co.uk
 Released under the MIT License
 
 <p align="center">
-  <img src="https://www.dannyking.co.uk/github/fluentfox-preview.png" alt="FluentFox Screenshot" style="width:90%;">
+  <img src="https://www.dannyking.co.uk/github/fluentfox-preview-2.png" alt="FluentFox Screenshot" style="width:90%;">
 </p>
 
 ---------------------------------------------------------------
