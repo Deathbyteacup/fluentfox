@@ -9,14 +9,14 @@
   </picture>
 </p>
 
-FluentFox is a userChrome.css theme for Mozilla Firefox, that implements Windows 11 Fluent Design and Mica transparency materials, in the style of Microsoft Edge.
+FluentFox is a userChrome.css theme for Mozilla Firefox, that implements Windows 11 Fluent Design and Mica / Acrylic transparency materials, in the style of Microsoft Edge.
 
 Created by Danny King - www.dannyking.co.uk
 
 Released under the MIT License
 
 <p align="center">
-  <img src="https://www.dannyking.co.uk/github/fluentfox-preview-2.png" alt="FluentFox Screenshot" style="width:90%;">
+  <img src="https://www.dannyking.co.uk/github/fluentfox-preview-2.png?cb=1" alt="FluentFox Screenshot" style="width:90%;">
 </p>
 
 ---------------------------------------------------------------
