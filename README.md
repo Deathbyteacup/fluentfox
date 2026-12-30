@@ -33,30 +33,11 @@ There may be some bugs and issues, specifically when using operating systems oth
 If reporting an issue, please use the report templates, including the OS and version you're using, the version of Firefox, and any specific settings related to the bug. 
 Thanks!
 
-1.2.0 Release Notes
+1.2.1 Release Notes
 --------
-- Fixed a stray line at the top of the profile menu.
-- Fixed folder icons not showing properly in dark mode.
-- Fixed the Extensions button lighting up when you hovered over the divider next to it.
-- Removed the faint outline around the in-private browsing icon.
-- Improved the bookmarks menu with neater alignment, more room and a consistent highlight.
-- Changed the search suggestions highlight to more closely match Edge's design.
-- Changed the bookmark star to use your Windows accent colour.
-- Changed "Manage extensions" to use the same icon as the toolbar button.
-- Added Windows 11 Acrylic materials in more locations - the bookmarks, downloads, extensions, profile, security and main menus.
-
-1.1.0 Release Notes
---------
-- Fixed the invisible "Allow" and misaligned "Block" buttons in permission popups.
-- Targeted certain styling to the address-bar search switcher only.
-- Removed duplicate and dead search-switcher rules.
-- Replaced the address-bar margin hacks with even, consistent spacing rules.
-- Added rounded hover backgrounds to address-bar icons.
-- Restyled the site protection panel: green is good, red bad.
-- Replaced the Defender logo with a white shield that changes with the state of the connection.
-- Restyled the "Not Secure" badge as a soft rounded pill and improved color scheme.
-
-<img width="628" height="399" alt="image" src="https://github.com/user-attachments/assets/3bd4dd0e-affb-4e27-a96e-afba43a05e5a" />
+- Fixed the misaligned "Open All in Tabs" icon in bookmarks toolbar folders.
+- Fixed the purple tint when clicking the padlock and permissions buttons.
+- Fixed the missing rounded corners on the star, pin and other address bar buttons.
 
 
 Credits
