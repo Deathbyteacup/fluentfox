@@ -4141,15 +4141,21 @@ toolbartabstop {
    real icon element. They used to be padded differently, so the icons
    and text never lined up. Here both kinds share one icon column and
    one text column, the menu is wider, and keyboard shortcuts are hidden.
+   The same layout is used for folder dropdowns on the bookmarks toolbar
+   (e.g. their "Open All in Tabs" row).
    ===================================================================== */
-#BMB_bookmarksPopup {
+#BMB_bookmarksPopup,
+#PersonalToolbar menupopup {
 	--ff-bm-edge: 12px;   /* row edge -> icon */
 	--ff-bm-gap: 12px;    /* icon -> text */
+}
+
+#BMB_bookmarksPopup {
 	min-width: 300px !important;
 }
 
 /* Every row, in the menu and its folder submenus */
-#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem, menu) {
+:is(#BMB_bookmarksPopup#BMB_bookmarksPopup, #PersonalToolbar#PersonalToolbar menupopup) :is(menuitem, menu) {
 	margin-inline: 4px !important;
 	padding-inline: var(--ff-bm-edge) 12px !important;
 	background-position: left var(--ff-bm-edge) center !important;
@@ -4157,30 +4163,30 @@ toolbartabstop {
 }
 
 /* Rows whose icon is a background image: leave room for it */
-#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem:not(.menuitem-iconic), menu:not(.menu-iconic)) {
+:is(#BMB_bookmarksPopup#BMB_bookmarksPopup, #PersonalToolbar#PersonalToolbar menupopup) :is(menuitem:not(.menuitem-iconic), menu:not(.menu-iconic)) {
 	padding-inline-start: calc(var(--ff-bm-edge) + 16px + var(--ff-bm-gap)) !important;
 }
 
 /* Rows with a real icon: same size, same gap to the text */
-#BMB_bookmarksPopup#BMB_bookmarksPopup .menu-icon {
+:is(#BMB_bookmarksPopup#BMB_bookmarksPopup, #PersonalToolbar#PersonalToolbar menupopup) .menu-icon {
 	width: 16px !important;
 	height: 16px !important;
 	margin-inline: 0 var(--ff-bm-gap) !important;
 	padding: 0 !important;
 }
 
-#BMB_bookmarksPopup#BMB_bookmarksPopup .menu-text {
+:is(#BMB_bookmarksPopup#BMB_bookmarksPopup, #PersonalToolbar#PersonalToolbar menupopup) .menu-text {
 	margin-inline: 0 !important;
 	padding-inline: 0 !important;
 }
 
 /* Hide the keyboard-shortcut text (the shortcuts still work) */
-#BMB_bookmarksPopup .menu-accel {
+:is(#BMB_bookmarksPopup, #PersonalToolbar menupopup) .menu-accel {
 	display: none !important;
 }
 
 /* Submenu arrows: keep a clear gap from long folder names */
-#BMB_bookmarksPopup menu::after {
+:is(#BMB_bookmarksPopup, #PersonalToolbar menupopup) menu::after {
 	margin-inline-start: 16px !important;
 }
 
@@ -4690,6 +4696,17 @@ toolbartabstop {
 	background: light-dark(rgba(196, 43, 28, 0.22), rgba(255, 99, 88, 0.34)) !important;
 }
 
+/* ---- Address-bar buttons: grey hover/pressed, rounded corners ----
+   Nova tints the pressed state of the left-hand buttons (padlock,
+   permissions) violet, and works out the corner radius from the dropdown's
+   radius, which with this theme comes to 0, so the right-hand buttons
+   (star, pin, reader view...) were square. Set both directly. */
+#urlbar {
+	--urlbar-box-background-color-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.10)) !important;
+	--urlbar-box-background-color-active: light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.17)) !important;
+	--urlbar-inner-border-radius: 6px !important;
+}
+
 /* ---- Address bar spacing (matches the lock-only layout) ----
    Firefox spaces the left-side icons with --urlbar-component-gap and
    pads each one with --urlbar-icon-padding. Tighten both here instead of
@@ -4804,7 +4821,7 @@ toolbartabstop {
    selected and open-folder rows used different colours (only an open
    folder got the darker one). A translucent shade of the text colour
    works on the acrylic tint in both light and dark mode. */
-#BMB_bookmarksPopup#BMB_bookmarksPopup :is(menuitem, menu):is(:hover, [_moz-menuactive="true"], [open]):not([disabled="true"]) {
+:is(#BMB_bookmarksPopup#BMB_bookmarksPopup, #PersonalToolbar#PersonalToolbar menupopup) :is(menuitem, menu):is(:hover, [_moz-menuactive="true"], [open]):not([disabled="true"]) {
 	background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
 	color: inherit !important;
 }
